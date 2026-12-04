@@ -915,9 +915,7 @@ def analisis_ia(request):
         db = obtener_base_datos()
         db.client.admin.command("ping")
 
-        filtro_capacitaciones = {
-            "origen": ORIGEN_CAPACITACIONES
-        }
+        filtro_capacitaciones = {}
 
         total_empleados = db.empleados.count_documents({})
         total_capacitaciones = db.capacitaciones.count_documents(

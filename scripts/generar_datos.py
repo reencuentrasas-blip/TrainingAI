@@ -14,7 +14,11 @@ from services.mongodb.database import obtener_base_datos
 # CONFIGURACION
 
 
-OBJETIVO = 20000
+OBJETIVO_EMPLEADOS = 2000
+OBJETIVO_CURSOS = 1000
+OBJETIVO_CAPACITACIONES = 5000
+OBJETIVO_EVALUACIONES = 2000
+
 random.seed(42)
 
 db = obtener_base_datos()
@@ -100,7 +104,7 @@ def mostrar_conteos():
 def generar_empleados():
     coleccion = db.empleados
     actuales = coleccion.count_documents({})
-    faltantes = max(0, OBJETIVO - actuales)
+    faltantes = max(0, OBJETIVO_EMPLEADOS - actuales)
 
     print(f"\n[EMPLEADOS] Actual: {actuales:,} | Faltan: {faltantes:,}")
 
@@ -139,7 +143,7 @@ def generar_empleados():
 def generar_cursos():
     coleccion = db.cursos
     actuales = coleccion.count_documents({})
-    faltantes = max(0, OBJETIVO - actuales)
+    faltantes = max(0, OBJETIVO_CURSOS - actuales)
 
     print(f"\n[CURSOS] Actual: {actuales:,} | Faltan: {faltantes:,}")
 
@@ -186,7 +190,7 @@ def generar_cursos():
 def generar_capacitaciones():
     coleccion = db.capacitaciones
     actuales = coleccion.count_documents({})
-    faltantes = max(0, OBJETIVO - actuales)
+    faltantes = max(0, OBJETIVO_CAPACITACIONES - actuales)
 
     print(
         f"\n[CAPACITACIONES] Actual: {actuales:,} "
@@ -279,7 +283,7 @@ def generar_capacitaciones():
 def generar_evaluaciones():
     coleccion = db.evaluaciones
     actuales = coleccion.count_documents({})
-    faltantes = max(0, OBJETIVO - actuales)
+    faltantes = max(0, OBJETIVO_EVALUACIONES - actuales)
 
     print(
         f"\n[EVALUACIONES] Actual: {actuales:,} "

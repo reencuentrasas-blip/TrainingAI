@@ -1,5 +1,12 @@
-
+import os
 import secrets
+
+# Inicializar Django antes de importar los modelos
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+
+import django
+
+django.setup()
 
 from django.contrib.auth import get_user_model
 from services.mongodb.database import obtener_base_datos
@@ -7,7 +14,6 @@ from usuarios.models import PerfilEmpleado
 
 
 def crear_cuenta_prueba():
-
     User = get_user_model()
     db = obtener_base_datos()
 
