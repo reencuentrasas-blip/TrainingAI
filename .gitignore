@@ -29,3 +29,7 @@ respaldos/
 # Respaldos de archivos
 *.respaldo
 *.bak
+
+.venv/
+vemv/
+
